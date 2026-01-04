@@ -1,14 +1,9 @@
 # Project Name
-  **Description**: A brief explanation of the project's objective.
+  **Description**: In this practice (S3.02) we will have to practice how to work through SOLID principles.
 
   ## 🛠 Technologies
-  - Frontend: React, Tailwind
-  - Backend: Java, MongoDB
+  - Frontend: NA
+  - Backend: PHP
 
-  ## 🚀 Installation
-  1. Clone the repository: `git clone ...`
-  2. Install dependencies: `npm install`
-  3. Environment Variables: Create `.env` with...
-
-  ## 📸 Demo
-  [Link to Vercel/Netlify] or screenshots.
+  ## 🚀 Installation : 
+  Not Required
