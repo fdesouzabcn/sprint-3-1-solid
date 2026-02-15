@@ -2,22 +2,39 @@
 
 declare(strict_types=1);
 
-// Manual class loading (simple approach for small projects)
-require_once __DIR__ . '/src/Movement.php';
-require_once __DIR__ . '/src/Combat.php';
-require_once __DIR__ . '/src/Character.php';
+require_once __DIR__ . '/src/AthletesData.php';
+require_once __DIR__ . '/src/EventsData.php';
+require_once __DIR__ . '/src/ResultsData.php';
+require_once __DIR__ . '/src/ResultsPrinter.php';
+require_once __DIR__ . '/src/OlympicGames.php';
 
-// Usage example
-$ranger = new Character("Flavio");
-echo "Character: " . $ranger->getName() . "\n";
-$ranger->move();
-$ranger->attack();
 
-echo "\n--- Another character ---\n";
+$athletesData = new AthletesData();
+$eventsData = new EventsData();
+$resultsData = new ResultsData();
+$resultsPrinter =  new ResultsPrinter();
 
-$elf = new Character("Teo");
-echo "Character: " . $elf->getName() . "\n";
-$elf->move();
-$elf->attack();
 
-?>
+$olympics = new OlympicGames(
+    $athletesData,
+    $eventsData,
+    $resultsData,
+    $resultsPrinter
+);
+
+$athletesData = [
+    ['name' => 'Usain Bolt', 'country' => 'Jamaica'],
+    ['name' => 'Michael Phelps', 'country' => 'USA']
+];
+
+$eventsData = [
+    ['event' => '100m Sprint', 'date' => '2024-08-01'],
+    ['event' => 'Swimming', 'date' => '2024-08-02']
+];
+
+$resultsData = [
+    ['athlete' => 'Usain Bolt', 'event' => '100m Sprint', 'medal' => 'Gold'],
+    ['athlete' => 'Michael Phelps', 'event' => 'Swimming', 'medal' => 'Gold']
+];
+
+$olympics->processOlympicData($athletesData, $eventsData, $resultsData);
